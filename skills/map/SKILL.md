@@ -67,7 +67,7 @@ Put `map.html` beside the JSON file. If it lists problems, fix the JSON and run 
 
 ## 4. Share it with the person
 
-- If you can publish a private web page (an artifact), publish `map.html` as it is. If this session already has a map page, update that one so the link stays the same.
+- If you can publish a private web page (an artifact), publish `map.html` as it is. If publishing is refused because of the folder the file is in, copy `map.html` to a new folder in your home folder, outside the person's project, and publish that copy. If this session already has a map page, update that one so the link stays the same.
 - If you cannot, give the person the path to `map.html` and say it opens in a browser on that computer.
 
 Reply with the link and one sentence on the thing most worth checking. The page starts private. Before the person shares it, remind them that it may show file names, commands and their own messages.

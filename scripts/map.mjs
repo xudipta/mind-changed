@@ -12,9 +12,12 @@ export const readLog = (path) => {
   if (!path || !existsSync(path)) return [];
   let prompts = 0;
   let actions = 0;
+  const seen = new Set();
   return readFileSync(path, 'utf8').split('\n').flatMap((line) => {
     try {
       const e = JSON.parse(line);
+      if (e.ref && seen.has(e.ref)) return []; // the same message can arrive twice in a project thread
+      if (e.ref) seen.add(e.ref);
       if (e.type === 'prompt') return [{ ...e, id: `p${++prompts}` }];
       if (e.type === 'action') return [{ ...e, id: `a${++actions}` }];
     } catch { /* skip a damaged line */ }
