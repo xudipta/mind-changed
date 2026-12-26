@@ -6,7 +6,7 @@ Nothing is ready to install yet.
 
 ## Earlier project
 
-This repository used to hold edge-mcp, an MCP server for Kubernetes clusters at the edge. It is no longer developed here. Its full code is kept in the history: [browse the last version](https://github.com/xudipta/MindChanged/tree/af591a8bfc4099e87ac0069db1025691a3da410a).
+This repository used to hold edge-mcp, an MCP server for Kubernetes clusters at the edge. It is no longer developed here. Its full code is kept in the history: [browse the last version](../../tree/af591a8bfc4099e87ac0069db1025691a3da410a).
 
 ## License
 
