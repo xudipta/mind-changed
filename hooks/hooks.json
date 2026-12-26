@@ -1,0 +1,14 @@
+{
+  "description": "Notes each action in a small log on this machine, so the map does not depend on Claude's memory.",
+  "hooks": {
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "command -v node >/dev/null 2>&1 && node \"${CLAUDE_PLUGIN_ROOT}/scripts/record.mjs\" || true", "async": true, "timeout": 10 }] }
+    ],
+    "PostToolUse": [
+      { "hooks": [{ "type": "command", "command": "command -v node >/dev/null 2>&1 && node \"${CLAUDE_PLUGIN_ROOT}/scripts/record.mjs\" || true", "async": true, "timeout": 10 }] }
+    ],
+    "PostToolUseFailure": [
+      { "hooks": [{ "type": "command", "command": "command -v node >/dev/null 2>&1 && node \"${CLAUDE_PLUGIN_ROOT}/scripts/record.mjs\" || true", "async": true, "timeout": 10 }] }
+    ]
+  }
+}

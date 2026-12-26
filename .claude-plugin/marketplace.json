@@ -1,0 +1,12 @@
+{
+  "name": "mindchanged",
+  "description": "A map of what Claude did in your session",
+  "owner": { "name": "xudipta" },
+  "plugins": [
+    {
+      "name": "mindchanged",
+      "source": "./",
+      "description": "Say \"show me the map\" to see what Claude did, dropped and changed its mind about."
+    }
+  ]
+}
