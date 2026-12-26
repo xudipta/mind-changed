@@ -11,7 +11,7 @@ This is an early version. It has not been tried in a session started from a phon
 In Claude Code on your computer:
 
 ```
-/plugin install mindchanged --marketplace xudipta/MindChanged
+/plugin install mindchanged --marketplace xudipta/mind-changed
 ```
 
 For cloud sessions and the Claude mobile app, add the plugin to your Claude account at [claude.ai/customize/plugins](https://claude.ai/customize/plugins), then start a new session. A copy installed on your computer does not carry over.
