@@ -1,0 +1,9 @@
+{
+  "name": "mindchanged",
+  "version": "0.1.0",
+  "description": "Shows a map of what Claude did in your session: what it tried, what it dropped, where it changed its mind, and which claims have no action behind them.",
+  "author": { "name": "xudipta" },
+  "license": "Apache-2.0",
+  "repository": "https://github.com/xudipta/mind-changed",
+  "keywords": ["session", "map", "timeline", "decisions", "transparency"]
+}

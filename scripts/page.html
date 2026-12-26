@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="claude:search" content="A map of one Claude session, drawn like a metro line. The main line is the route Claude took, and side branches are ideas it tried or dropped. Links at the top jump to stops worth checking, and tapping a stop shows its details.">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#f2f4f7);--dim:light-dark(#555c66,#a9b1bd);--rule:light-dark(#dfe3e8,#2a303a);--blue:light-dark(#0a5cff,#5b93ff);--amber:light-dark(#ffb400,#ffc233);--red:light-dark(#d81e17,#ff6a61);--soft:light-dark(#fdeceb,#33191a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;overflow-wrap:anywhere}
+main{max-width:760px;margin:auto;padding:24px 16px 48px}
+h1{font-size:clamp(30px,7vw,44px);line-height:1.05;font-weight:800;margin:0 0 10px;text-wrap:balance}
+p{margin:0}.dim{color:var(--dim)}
+nav{display:grid;margin:20px 0 0;border-top:1px solid var(--rule)}
+nav a{color:inherit;text-decoration:none;padding:12px 0;min-height:44px;border-bottom:1px solid var(--rule)}
+nav b{display:block;font-size:18px;line-height:1.3}
+nav a:hover b{text-decoration:underline}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#map{position:relative;margin-top:28px}
+#map svg{position:absolute;inset:0;width:{{GUTTER}}px;height:100%;pointer-events:none}
+.stop{margin-left:{{GUTTER}}px;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.stop button{all:unset;box-sizing:border-box;display:block;width:100%;padding:14px 0;cursor:pointer}
+.stop button:focus-visible{outline:3px solid var(--blue)}
+.plain{padding:14px 0}
+.stop b{display:block;font-weight:600;font-size:17px;line-height:1.3}
+.stop small{font-size:14px;color:var(--dim)}
+.more{padding:0 0 16px;color:var(--dim)}.more ul{margin:0;padding-left:18px}.more li{font-size:14px}
+.more p+p{margin-top:6px}
+.warn{background:var(--soft);box-shadow:-8px 0 0 var(--soft),8px 0 0 var(--soft)}
+.warn small,.warn .more{color:var(--ink)}
+footer{margin-top:24px;color:var(--dim);font-size:14px}
+</style></head><body><main>
+<h1>{{TITLE}}</h1>
+<p class="dim">{{SUBTITLE}}</p>
+{{NAV}}
+<div id="map"><svg aria-hidden="true"></svg><div id="stops">
+{{STOPS}}
+</div></div>
+<footer>{{SOURCE}} Tap a stop for details.</footer>
+</main><script>
+{
+  const map = {{DATA}};
+  const box = document.getElementById('stops'), svg = document.querySelector('#map svg'), rows = [...box.children];
+  const colour = ['var(--blue)', 'var(--amber)', 'var(--red)', 'var(--dim)'], x = (lane) => 16 + lane * 24;
+  const draw = () => {
+    const y = rows.map((r) => r.offsetTop + 38);
+    const path = (d, c) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>`;
+    let out = '';
+    for (const b of map.lines) {
+      const dx = x(b.lane) - x(0), c = colour[b.lane];
+      const end = b.to === null ? `V${y[b.last]}` : `V${y[b.to] - dx}L${x(0)} ${y[b.to]}`;
+      out += path(`M${x(0)} ${y[b.from]}L${x(b.lane)} ${y[b.from] + dx}${end}`, c);
+      if (b.to === null) out += path(`M${x(b.lane) - 11} ${y[b.last]}h22`, c);
+    }
+    const main = map.lanes.lastIndexOf(0);
+    out += path(`M${x(0)} ${y[0]}V${y[main]}`, colour[0]);
+    map.dots.forEach((dot, i) => {
+      const cx = x(map.lanes[i]), cy = y[i], edge = dot === 'warn' ? 'var(--red)' : 'var(--ink)';
+      out += `<circle cx="${cx}" cy="${cy}" r="9" fill="${dot === 'hollow' ? 'var(--bg)' : edge}" stroke="${edge}" stroke-width="4"/>`;
+      if (dot === 'warn') out += `<path d="M${cx} ${cy - 6}v6m0 5v.5" stroke="var(--bg)" stroke-width="3" stroke-linecap="round"/>`;
+    });
+    svg.innerHTML = out;
+  };
+  const open = (i, on) => {
+    const b = document.getElementById(`open${i}`), m = document.getElementById(`more${i}`);
+    if (!b) return;
+    m.hidden = !(on ?? m.hidden);
+    b.setAttribute('aria-expanded', !m.hidden);
+  };
+  box.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) open(b.id.slice(4)); });
+  document.querySelector('nav')?.addEventListener('click', (e) => { const a = e.target.closest('a'); if (a) open(a.hash.slice(5), true); });
+  const watch = new ResizeObserver(draw);
+  watch.observe(box);
+}
+</script></body></html>
